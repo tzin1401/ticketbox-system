@@ -16,6 +16,9 @@ jobs:
   build:
     name: Build
     runs-on: ubuntu-latest
+    env:
+      # prisma validate only needs the variable to exist; no database is contacted.
+      DATABASE_URL: postgresql://ticketbox:ticketbox@localhost:5432/ticketbox?schema=public
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-node@v4
