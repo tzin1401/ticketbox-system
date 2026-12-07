@@ -89,6 +89,7 @@ describe('CreateOrderUseCase', () => {
     expect(result.idempotencyKey).toBe('idem-1');
     expect(inventoryReservationRepository.reserve).toHaveBeenCalledWith(
       expect.any(Order),
+      { waitlistEntitlementId: undefined },
     );
   });
 
