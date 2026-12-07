@@ -33,7 +33,14 @@ describe('ExpireReservationsUseCase', () => {
       'order-1',
       'order-2',
     ]);
-    vi.mocked(transitionOrderStatusUseCase.execute).mockResolvedValue({} as never);
+    vi.mocked(transitionOrderStatusUseCase.execute)
+      .mockResolvedValueOnce({ items: [{ ticketTypeId: 'tt-1', quantity: 2 }] } as never)
+      .mockResolvedValueOnce({
+        items: [
+          { ticketTypeId: 'tt-1', quantity: 1 },
+          { ticketTypeId: 'tt-2', quantity: 3 },
+        ],
+      } as never);
 
     const result = await useCase.execute({ now, limit: 50 });
 
@@ -54,6 +61,10 @@ describe('ExpireReservationsUseCase', () => {
       skippedPaid: 0,
       conflicted: 0,
       failed: 0,
+      releasedItems: [
+        { ticketTypeId: 'tt-1', quantityReleased: 3 },
+        { ticketTypeId: 'tt-2', quantityReleased: 3 },
+      ],
     });
   });
 
@@ -64,7 +75,7 @@ describe('ExpireReservationsUseCase', () => {
     ]);
     vi.mocked(transitionOrderStatusUseCase.execute)
       .mockRejectedValueOnce(new OrderConflictError('order-1'))
-      .mockResolvedValueOnce({} as never);
+      .mockResolvedValueOnce({ items: [{ ticketTypeId: 'tt-1', quantity: 2 }] } as never);
 
     await expect(useCase.execute({ now })).resolves.toEqual({
       scanned: 2,
@@ -72,6 +83,7 @@ describe('ExpireReservationsUseCase', () => {
       skippedPaid: 0,
       conflicted: 1,
       failed: 0,
+      releasedItems: [{ ticketTypeId: 'tt-1', quantityReleased: 2 }],
     });
   });
 
@@ -89,6 +101,7 @@ describe('ExpireReservationsUseCase', () => {
       skippedPaid: 1,
       conflicted: 0,
       failed: 0,
+      releasedItems: [],
     });
   });
 });

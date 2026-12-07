@@ -14,9 +14,11 @@ import { AuthController } from '../../packages/backend/src/identity/adapters/htt
 import { RolesGuard } from '../../packages/backend/src/identity/adapters/http/guards/roles.guard';
 import { ProfileController } from '../../packages/backend/src/identity/adapters/http/profile.controller';
 import { GetMyProfileQuery } from '../../packages/backend/src/identity/application/queries/get-my-profile.query';
+import { ForgotPasswordUseCase } from '../../packages/backend/src/identity/application/use-cases/forgot-password.use-case';
 import { GoogleSignInUseCase } from '../../packages/backend/src/identity/application/use-cases/google-sign-in.use-case';
 import { LoginUseCase } from '../../packages/backend/src/identity/application/use-cases/login.use-case';
 import { RegisterUseCase } from '../../packages/backend/src/identity/application/use-cases/register.use-case';
+import { ResetPasswordUseCase } from '../../packages/backend/src/identity/application/use-cases/reset-password.use-case';
 import { RemoveMyAvatarUseCase } from '../../packages/backend/src/identity/application/use-cases/remove-my-avatar.use-case';
 import { UpdateMyPasswordUseCase } from '../../packages/backend/src/identity/application/use-cases/update-my-password.use-case';
 import { UpdateMyProfileUseCase } from '../../packages/backend/src/identity/application/use-cases/update-my-profile.use-case';
@@ -85,6 +87,8 @@ describe('shared API contracts across real HTTP routes and mobile client', () =>
           },
         },
         { provide: GoogleSignInUseCase, useValue: { execute: vi.fn() } },
+        { provide: ForgotPasswordUseCase, useValue: { execute: vi.fn() } },
+        { provide: ResetPasswordUseCase, useValue: { execute: vi.fn() } },
         { provide: UpdateMyProfileUseCase, useValue: { execute: vi.fn() } },
         { provide: UpdateMyPasswordUseCase, useValue: { execute: vi.fn() } },
         { provide: UploadMyAvatarUseCase, useValue: { execute: vi.fn() } },

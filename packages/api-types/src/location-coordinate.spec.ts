@@ -135,6 +135,8 @@ describe('ManagementConcertResponseSchema coordinate fields', () => {
     eventType: 'CONCERT' as const,
     isFeatured: false,
     displayOrder: 0,
+    resaleEnabled: false,
+    resaleMaxPricePercent: 110,
     seoTitle: null,
     seoDescription: null,
     seoImageUrl: null,

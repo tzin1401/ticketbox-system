@@ -49,13 +49,13 @@ export class ExpireReservationsUseCase {
           skipOwnershipCheck: true,
           occurredAt: now,
         });
-        expired += 1;
         for (const item of order.items) {
           releasedByTicketType.set(
             item.ticketTypeId,
             (releasedByTicketType.get(item.ticketTypeId) ?? 0) + item.quantity,
           );
         }
+        expired += 1;
       } catch (error: unknown) {
         if (error instanceof PaidOrderExpirationSkippedError) {
           skippedPaid += 1;
